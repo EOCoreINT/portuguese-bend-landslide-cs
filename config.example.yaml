@@ -1,0 +1,28 @@
+# Local settings for palos-verdes-landslide. Copy to config.yaml and edit; config.yaml is ignored by git.
+# Every key is optional: a key that is absent (or commented out) keeps the notebook's default.
+# Paths may be absolute or relative to the notebook's folder.
+
+EXTERNAL_DIRS: ["/run/media/<user>/New Volume/PalosVerdes"]  # scenes already on the drive (used in place, never deleted)
+# WORK_DIR: ...  # default: EXTERNAL_DIRS[0] / "physinsar_palos_verdes"
+# NISAR_DIR: ...  # default: WORK_DIR / "nisar"
+# DOWNLOAD_DIR: ...  # default: WORK_DIR / "downloads" | downloaded archives: deleted after use with STREAM_CLEANUP
+# ORBIT_DIR: ...  # default: WORK_DIR / "orbits"
+# DEM_PATH: ...  # default: WORK_DIR / "dem" / "cop30.tif" | downloaded in section 4 if missing or too small
+# RESULTS_DIR: ...  # default: WORK_DIR / "results"
+SEARCH_ARCHIVE: true  # search the Copernicus archive for Sentinel-1 dates not on the drive
+DOWNLOAD_MISSING: true
+STREAM_CLEANUP: true  # delete downloaded scenes once all their pairs are saved and verified
+DATES_PER_BATCH: 6
+MIN_FREE_GB: 25
+USE_ALONG_TRACK: false  # failed the sign check
+# OFFSET_DIR: ...  # default: WORK_DIR / "nisar_goff" | optional GOFF or long-pair offset files (any pairs); may stay empty
+SEARCH_GOFF: false  # also download ASF GOFF products (same nearest-time pairs as GUNW)
+RUN_ABLATIONS: true  # PhysInSAR C-only, L-only, joint without flow prior
+RUN_PYUNWRAP: true
+PU_CHECKPOINT: "model/ambiguity_net.pt"
+# PU_REALISTIC_INSAR_DIR: ...  # default: Path.cwd()
+RUN_HOLDOUT: true
+RUN_SENSITIVITY: false
+GPS_PATH: null  # city GPS: CSV/Excel of velocities (station, lon, lat, ve, vn, vu mm/yr) or of survey positions
+GPS_CRS: null  # CRS of x/y/z survey positions, e.g. "EPSG:2229" (NAD83 California zone 5, US feet)
+TRUTH_NPZ: null  # synthetic tests only: truth.npz from physinsar.synthetic.stacks.landslide

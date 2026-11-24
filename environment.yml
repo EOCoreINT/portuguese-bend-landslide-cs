@@ -1,0 +1,25 @@
+name: palos-verdes-landslide
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - rasterio
+  - pyproj
+  - pytorch
+  - pyyaml
+  - jupyterlab
+  - snaphu
+  - h5py
+  - openpyxl
+  - requests
+  - more-itertools
+  - pip
+  - pip:
+      - pygeofetch>=2.7.2
+      - pyunwrap-insar
+      - -e /path/to/PhysInSAR[realdata]  # edit: your local clone
